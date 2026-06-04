@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICOTTON × Pattern — Presales Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#00C2A8;--teal-d:#009E88;--teal-glow:rgba(0,194,168,.1);
+  --navy:#080F1C;--navy2:#0D1929;--navy3:#122035;
+  --pink:#FF2D55;--pink-glow:rgba(255,45,85,.1);
+  --purple:#8B5CF6;--purple-glow:rgba(139,92,246,.1);
+  --t1:#F0F4F8;--t2:#8EA8C3;--t3:#4A6A8A;
+  --s1:#0D1929;--s2:#112035;--s3:#18294A;
+  --green:#10B981;--amber:#F59E0B;--red:#EF4444;
+  --bdr:rgba(0,194,168,.12);--bdr-pink:rgba(255,45,85,.15);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--t1);overflow-x:hidden}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--navy)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--teal),var(--pink));border-radius:2px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:56px;background:rgba(8,15,28,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between;padding:0 2rem}
+.nb{display:flex;align-items:center;gap:10px;font-size:.82rem;font-weight:600;cursor:pointer;color:var(--t1)}
+.nlogo{width:26px;height:26px;background:var(--teal);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:800;color:var(--navy)}
+.nlinks{display:flex;list-style:none;gap:0}
+.nlinks a{padding:.4rem .8rem;font-size:.73rem;font-weight:500;color:var(--t3);cursor:pointer;border-radius:6px;transition:all .2s}
+.nlinks a:hover,.nlinks a.on{color:var(--teal);background:var(--teal-glow)}
+.nlinks a.tiktok-nav.on,.nlinks a.tiktok-nav:hover{color:var(--pink);background:var(--pink-glow)}
+.nbadge{display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:600;color:var(--t3)}
+.tt-badge{background:var(--pink-glow);border:1px solid var(--bdr-pink);border-radius:20px;padding:3px 10px;color:var(--pink)}
+
+/* HERO */
+.hero{padding:100px 2rem 56px;max-width:1200px;margin:0 auto;position:relative}
+.hero::after{content:'';position:absolute;top:60px;right:-180px;width:500px;height:500px;background:radial-gradient(circle,rgba(255,45,85,.06) 0%,transparent 70%);pointer-events:none}
+.hero-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--bdr);background:var(--teal-glow);border-radius:20px;padding:4px 14px;font-size:.7rem;font-weight:600;color:var(--teal);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.4rem}
+.hero-chip::before{content:'';width:5px;height:5px;background:var(--teal);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.4)}}
+h1{font-size:clamp(2rem,4vw,3.4rem);font-weight:700;line-height:1.15;margin-bottom:1rem}
+h1 em{font-family:'Instrument Serif',serif;font-style:italic;color:var(--teal)}
+h1 .tt{color:var(--pink)}
+.hero-sub{font-size:.97rem;color:var(--t2);max-width:600px;line-height:1.75;margin-bottom:1.5rem}
+.hero-meta{display:flex;gap:1.5rem;flex-wrap:wrap;font-size:.78rem;color:var(--t3)}
+
+/* SCORE BANNER */
+.sw{max-width:1200px;margin:0 auto 2rem;padding:0 2rem}
+.scard{background:linear-gradient(135deg,var(--s1),var(--s2));border:1px solid var(--bdr);border-radius:14px;padding:2rem;display:grid;grid-template-columns:auto 1fr;gap:2.5rem;align-items:center}
+.sleft{text-align:center;border-right:1px solid var(--bdr);padding-right:2.5rem;min-width:140px}
+.bscore{font-size:4.5rem;font-weight:800;color:var(--teal);line-height:1}
+.ssub{font-size:.68rem;text-transform:uppercase;letter-spacing:.12em;color:var(--t3);margin-top:4px}
+.sbadge{display:inline-block;margin-top:.7rem;padding:4px 12px;border-radius:5px;font-size:.72rem;font-weight:600;background:rgba(255,45,85,.12);color:var(--pink);border:1px solid var(--bdr-pink)}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.br{display:flex;flex-direction:column;gap:4px}
+.bl{display:flex;justify-content:space-between;font-size:.7rem;color:var(--t2)}
+.track{height:5px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden}
+.fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--teal-d));animation:grow 1.3s ease-out forwards;transform:scaleX(0);transform-origin:left}
+.fill.pink{background:linear-gradient(90deg,var(--pink),#CC1144)}
+.fill.purple{background:linear-gradient(90deg,var(--purple),#6D28D9)}
+@keyframes grow{to{transform:scaleX(1)}}
+
+/* PILLS */
+.pw{max-width:1200px;margin:0 auto;padding:0 2rem .75rem}
+.pills{display:flex;gap:.4rem;flex-wrap:wrap;background:var(--s1);border:1px solid var(--bdr);border-radius:10px;padding:.4rem;width:fit-content}
+.pill{padding:.4rem 1rem;border-radius:7px;font-size:.78rem;font-weight:500;cursor:pointer;color:var(--t2);border:none;background:transparent;transition:all .2s}
+.pill:hover:not(.on){background:var(--teal-glow);color:var(--teal)}
+.pill.on{background:var(--teal);color:var(--navy);font-weight:600}
+.pill.tiktok-pill:hover:not(.on){background:var(--pink-glow);color:var(--pink)}
+.pill.tiktok-pill.on{background:var(--pink);color:#fff}
+
+/* SECTIONS */
+.sec{max-width:1200px;margin:0 auto;padding:0 2rem 4rem;display:none}
+.sec.on{display:block}
+.sec-hdr{margin-bottom:2rem;border-bottom:1px solid var(--bdr);padding-bottom:1.5rem}
+.sec-tag{font-size:.67rem;text-transform:uppercase;letter-spacing:.14em;color:var(--teal);font-weight:600;margin-bottom:.4rem}
+.sec-tag.pink{color:var(--pink)}
+h2{font-size:1.7rem;font-weight:700;line-height:1.25}
+h3{font-size:1.02rem;font-weight:600;color:var(--t1);margin-bottom:.6rem}
+
+/* CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:1.1rem;margin-bottom:1.75rem}
+.card{background:var(--s1);border:1px solid var(--bdr);border-radius:11px;padding:1.4rem;position:relative;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.card::before{content:'';position:absolute;top:0;left:0;width:2px;height:100%;background:var(--teal);opacity:0;transition:opacity .2s}
+.card:hover{border-color:rgba(0,194,168,.35);box-shadow:0 4px 24px rgba(0,194,168,.07)}
+.card:hover::before{opacity:1}
+.card.pink-card::before{background:var(--pink)}
+.card.pink-card:hover{border-color:rgba(255,45,85,.35);box-shadow:0 4px 24px rgba(255,45,85,.08)}
+.card-ico{width:34px;height:34px;background:var(--teal-glow);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;margin-bottom:.9rem}
+.card-ico.pink{background:var(--pink-glow)}
+.val{font-size:1.7rem;font-weight:700;color:var(--teal);line-height:1;margin-bottom:.2rem}
+.val.pink{color:var(--pink)}
+.val.purple{color:var(--purple)}
+.desc{font-size:.78rem;color:var(--t2);line-height:1.55}
+
+/* BLOCKS */
+.blk{background:var(--s1);border:1px solid var(--bdr);border-radius:11px;padding:1.6rem;margin-bottom:1.2rem}
+.blk p{font-size:.875rem;color:var(--t2);line-height:1.78}
+.blk-pink{background:var(--s1);border:1px solid var(--bdr-pink);border-radius:11px;padding:1.6rem;margin-bottom:1.2rem}
+.blk-pink p{font-size:.875rem;color:var(--t2);line-height:1.78}
+
+/* TAGS */
+.tags{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.85rem}
+.tag{font-size:.7rem;font-weight:500;padding:3px 9px;border-radius:4px;border:1px solid}
+.tg{background:rgba(16,185,129,.08);color:var(--green);border-color:rgba(16,185,129,.25)}
+.ta{background:rgba(245,158,11,.08);color:var(--amber);border-color:rgba(245,158,11,.25)}
+.tr{background:rgba(239,68,68,.08);color:var(--red);border-color:rgba(239,68,68,.25)}
+.tb{background:rgba(0,194,168,.08);color:var(--teal);border-color:rgba(0,194,168,.25)}
+.tp{background:rgba(255,45,85,.08);color:var(--pink);border-color:rgba(255,45,85,.25)}
+.tpu{background:rgba(139,92,246,.08);color:var(--purple);border-color:rgba(139,92,246,.25)}
+
+/* TABLE */
+.tw{background:var(--s1);border:1px solid var(--bdr);border-radius:11px;overflow:hidden;margin-bottom:1.4rem}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+th{text-align:left;padding:.7rem 1rem;background:var(--s2);color:var(--t3);font-size:.68rem;text-transform:uppercase;letter-spacing:.09em;border-bottom:1px solid var(--bdr)}
+td{padding:.82rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:var(--t2);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(0,194,168,.03)}
+
+/* TWO COL */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+
+/* SWOT */
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bdr);border-radius:11px;overflow:hidden;margin-bottom:1.75rem}
+.sw2{background:var(--s1);padding:1.4rem}
+.sw2-lbl{font-size:.62rem;text-transform:uppercase;letter-spacing:.14em;font-weight:700;margin-bottom:.7rem}
+.sw2-s .sw2-lbl{color:var(--green)}.sw2-w .sw2-lbl{color:var(--amber)}.sw2-o .sw2-lbl{color:var(--teal)}.sw2-t .sw2-lbl{color:var(--red)}
+.sw2 ul{list-style:none}
+.sw2 ul li{font-size:.8rem;color:var(--t2);padding:.28rem 0 .28rem 1rem;position:relative;line-height:1.5}
+.sw2 ul li::before{content:'—';position:absolute;left:0;color:var(--t3);font-size:.68rem}
+
+/* OPP */
+.opp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:1.1rem}
+.opp{background:var(--s1);border:1px solid var(--bdr);border-radius:11px;padding:1.4rem;position:relative}
+.opp.pink-opp{border-color:var(--bdr-pink)}
+.pr{position:absolute;top:1rem;right:1rem;font-size:.66rem;font-weight:700;padding:2px 8px;border-radius:4px;text-transform:uppercase;letter-spacing:.06em}
+.pr-hi{background:rgba(16,185,129,.12);color:var(--green)}
+.pr-md{background:rgba(245,158,11,.12);color:var(--amber)}
+.pr-tt{background:rgba(255,45,85,.12);color:var(--pink)}
+.opp-num{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--t3);margin-bottom:.45rem}
+.opp h3{font-size:.98rem;margin-bottom:.45rem}
+.opp p{font-size:.8rem;color:var(--t2);line-height:1.65;margin-bottom:.7rem}
+.opp-imp{display:flex;gap:1rem;font-size:.73rem;color:var(--t3)}
+.opp-imp strong{color:var(--teal)}
+.opp-imp.pink strong{color:var(--pink)}
+
+/* TIMELINE */
+.tline{position:relative;padding-left:2rem}
+.tline::before{content:'';position:absolute;left:.45rem;top:0;bottom:0;width:1px;background:var(--bdr)}
+.tl-item{position:relative;margin-bottom:1.75rem}
+.tl-dot{position:absolute;left:-1.7rem;top:.2rem;width:9px;height:9px;border-radius:50%;background:var(--teal);border:2px solid var(--navy);box-shadow:0 0 0 4px rgba(0,194,168,.15)}
+.tl-dot.pink{background:var(--pink);box-shadow:0 0 0 4px rgba(255,45,85,.15)}
+.tl-date{font-size:.7rem;font-weight:600;color:var(--teal);margin-bottom:.2rem;text-transform:uppercase;letter-spacing:.08em}
+.tl-date.pink{color:var(--pink)}
+.tl-title{font-size:.93rem;font-weight:600;color:var(--t1);margin-bottom:.35rem}
+.tl-desc{font-size:.8rem;color:var(--t2);line-height:1.6}
+
+/* PITCH */
+.pitch{background:linear-gradient(135deg,rgba(0,194,168,.07),rgba(0,80,60,.04));border:1px solid rgba(0,194,168,.25);border-radius:14px;padding:1.8rem;margin-bottom:1.4rem}
+.pitch h3{color:var(--teal)}
+.pitch-pink{background:linear-gradient(135deg,rgba(255,45,85,.07),rgba(100,0,30,.04));border:1px solid rgba(255,45,85,.25);border-radius:14px;padding:1.8rem;margin-bottom:1.4rem}
+.pitch-pink h3{color:var(--pink)}
+.pitch p,.pitch-pink p{font-size:.875rem;color:var(--t2);line-height:1.78}
+
+/* CALLOUT */
+.callout{display:flex;gap:.85rem;padding:.9rem 1.2rem;border-radius:8px;margin-bottom:.9rem;font-size:.83rem;line-height:1.65}
+.callout-ico{font-size:1rem;flex-shrink:0;margin-top:2px}
+.c-info{background:rgba(0,194,168,.07);border-left:3px solid var(--teal);color:var(--t2)}
+.c-warn{background:rgba(245,158,11,.07);border-left:3px solid var(--amber);color:var(--t2)}
+.c-pink{background:rgba(255,45,85,.07);border-left:3px solid var(--pink);color:var(--t2)}
+.c-purple{background:rgba(139,92,246,.07);border-left:3px solid var(--purple);color:var(--t2)}
+
+/* BAR CHART */
+.bchart{display:flex;flex-direction:column;gap:.55rem}
+.brow{display:flex;align-items:center;gap:.7rem}
+.brow-lbl{width:150px;font-size:.77rem;color:var(--t2);text-align:right;flex-shrink:0}
+.brow-fill{height:25px;border-radius:4px;background:linear-gradient(90deg,var(--teal),var(--teal-d));display:flex;align-items:center;padding:0 .5rem;font-size:.7rem;font-weight:600;color:var(--navy);min-width:44px;animation:grow 1s ease-out forwards;transform:scaleX(0);transform-origin:left}
+.brow-fill.pink{background:linear-gradient(90deg,var(--pink),#CC1144);color:#fff}
+.brow-fill.purple{background:linear-gradient(90deg,var(--purple),#5B21B6);color:#fff}
+
+/* TT SPECIFIC */
+.tt-hero{background:linear-gradient(135deg,rgba(255,45,85,.08),rgba(139,92,246,.06));border:1px solid var(--bdr-pink);border-radius:14px;padding:2rem;margin-bottom:1.5rem}
+.tt-hero h3{color:var(--pink);font-size:1.2rem;margin-bottom:.75rem}
+.tt-hero p{font-size:.875rem;color:var(--t2);line-height:1.78}
+.tt-stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem}
+.tt-stat{background:var(--s1);border:1px solid var(--bdr-pink);border-radius:10px;padding:1.2rem;text-align:center}
+.tt-stat-val{font-size:1.6rem;font-weight:800;color:var(--pink);line-height:1;margin-bottom:.25rem}
+.tt-stat-lbl{font-size:.7rem;color:var(--t3);text-transform:uppercase;letter-spacing:.08em}
+.creator-tier{background:var(--s1);border:1px solid var(--bdr);border-radius:10px;padding:1.2rem;margin-bottom:.75rem}
+.creator-tier-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem}
+.creator-tier-name{font-size:.85rem;font-weight:600;color:var(--t1)}
+.creator-tier-range{font-size:.75rem;color:var(--t3)}
+.creator-bar{height:6px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden;margin-bottom:.5rem}
+.creator-bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--pink),var(--purple))}
+.creator-desc{font-size:.78rem;color:var(--t2);line-height:1.5}
+.content-type{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1rem}
+.ct{background:var(--s1);border:1px solid var(--bdr-pink);border-radius:8px;padding:.75rem 1rem;flex:1;min-width:140px}
+.ct-icon{font-size:1.2rem;margin-bottom:.4rem}
+.ct-name{font-size:.8rem;font-weight:600;color:var(--t1);margin-bottom:.3rem}
+.ct-desc{font-size:.75rem;color:var(--t2);line-height:1.45}
+.ct-roi{font-size:.72rem;font-weight:600;color:var(--pink);margin-top:.4rem}
+
+/* COMP BADGES */
+.cb{display:inline-block;padding:2px 7px;border-radius:4px;font-size:.7rem;font-weight:600}
+.cb-ldr{background:rgba(239,68,68,.12);color:var(--red)}
+.cb-peer{background:rgba(245,158,11,.12);color:var(--amber)}
+.cb-us{background:rgba(0,194,168,.12);color:var(--teal)}
+
+/* CODE */
+code{font-family:'DM Mono',monospace;font-size:.79em;background:rgba(0,194,168,.08);color:var(--teal);padding:1px 5px;border-radius:3px}
+.mono-block{font-family:'DM Mono',monospace;font-size:.78rem;line-height:1.9;background:rgba(0,0,0,.25);padding:1.1rem;border-radius:8px;color:var(--t2);margin-top:.75rem;border:1px solid var(--bdr)}
+
+/* FADE */
+.sec.on>*{animation:fadeUp .35s ease-out forwards;opacity:0}
+.sec.on>*:nth-child(2){animation-delay:.06s}
+.sec.on>*:nth-child(3){animation-delay:.12s}
+.sec.on>*:nth-child(4){animation-delay:.18s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* FOOTER */
+footer{max-width:1200px;margin:0 auto;padding:2rem;border-top:1px solid var(--bdr);display:flex;justify-content:space-between;align-items:center;font-size:.73rem;color:var(--t3)}
+.fb{display:flex;align-items:center;gap:8px;color:var(--t2)}
+
+/* RESPONSIVE */
+@media(max-width:720px){
+  .two,.swot{grid-template-columns:1fr}
+  .scard{grid-template-columns:1fr}
+  .sleft{border-right:none;border-bottom:1px solid var(--bdr);padding-right:0;padding-bottom:1.5rem}
+  .nlinks{display:none}
+  .tt-stat-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nb" onclick="show('overview')">
+    <div class="nlogo">P</div>Pattern Intel
+  </div>
+  <ul class="nlinks">
+    <li><a onclick="show('overview')" id="na-overview" class="on">Overview</a></li>
+    <li><a onclick="show('brand')" id="na-brand">Brand</a></li>
+    <li><a onclick="show('market')" id="na-market">Market</a></li>
+    <li><a onclick="show('amazon')" id="na-amazon">Amazon</a></li>
+    <li><a onclick="show('tiktok')" id="na-tiktok" class="tiktok-nav">TikTok 🔥</a></li>
+    <li><a onclick="show('competitors')" id="na-competitors">Competitors</a></li>
+    <li><a onclick="show('swot')" id="na-swot">SWOT</a></li>
+    <li><a onclick="show('opportunity')" id="na-opportunity">Opportunity</a></li>
+    <li><a onclick="show('pitch')" id="na-pitch">Pitch</a></li>
+  </ul>
+  <div class="nbadge"><span class="tt-badge">🎵 TikTok Focus</span></div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-chip">Presales Intelligence Report</div>
+  <h1>ICOTTON <em>×</em> Pattern<br>The <span class="tt">TikTok</span> Opportunity</h1>
+  <p class="hero-sub">Full-spectrum presales dossier on ICOTTON — the consumer sub-brand of Winner Medical (300888.SZ), the globally-listed pioneer of 100% cotton disposable face towels. Category is TikTok's #1 viral skincare product type. ICOTTON is not yet playing.</p>
+  <div class="hero-meta">
+    <span>📅 June 2026</span>
+    <span>🏷 Skincare / Personal Care</span>
+    <span>🏭 Parent: Winner Medical (SZSE:300888)</span>
+    <span>📦 Amazon US + Walmart + TikTok Shop</span>
+  </div>
+</div>
+
+<!-- SCORE BANNER -->
+<div class="sw">
+  <div class="scard">
+    <div class="sleft">
+      <div class="bscore">84</div>
+      <div class="ssub">Pattern Fit Score / 100</div>
+      <span class="sbadge">🔥 TikTok Breakout Candidate</span>
+    </div>
+    <div class="bars">
+      <div class="br"><div class="bl"><span>Amazon Presence</span><span>72</span></div><div class="track"><div class="fill" style="width:72%"></div></div></div>
+      <div class="br"><div class="bl"><span>TikTok Opportunity</span><span>96</span></div><div class="track"><div class="fill pink" style="width:96%"></div></div></div>
+      <div class="br"><div class="bl"><span>Parent Co. Credibility</span><span>91</span></div><div class="track"><div class="fill" style="width:91%"></div></div></div>
+      <div class="br"><div class="bl"><span>Content Virality</span><span>93</span></div><div class="track"><div class="fill pink" style="width:93%"></div></div></div>
+      <div class="br"><div class="bl"><span>Category Tailwinds</span><span>95</span></div><div class="track"><div class="fill" style="width:95%"></div></div></div>
+      <div class="br"><div class="bl"><span>Brand Readiness</span><span>58</span></div><div class="track"><div class="fill purple" style="width:58%"></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PILLS -->
+<div class="pw">
+  <div class="pills">
+    <button class="pill on" data-s="overview">Overview</button>
+    <button class="pill" data-s="brand">Brand</button>
+    <button class="pill" data-s="market">Market</button>
+    <button class="pill" data-s="amazon">Amazon</button>
+    <button class="pill tiktok-pill" data-s="tiktok">🎵 TikTok</button>
+    <button class="pill" data-s="competitors">Competitors</button>
+    <button class="pill" data-s="swot">SWOT</button>
+    <button class="pill" data-s="opportunity">Opportunity</button>
+    <button class="pill" data-s="pitch">Pitch Guide</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ OVERVIEW ══════════════════════════════ -->
+<section class="sec on" id="s-overview">
+  <div class="sec-hdr"><div class="sec-tag">01 · Overview</div><h2>Executive Summary</h2></div>
+
+  <div class="callout c-pink">
+    <span class="callout-ico">🔥</span>
+    <span>Disposable face towels are TikTok's most consistently viral skincare product. Competitor Clean Skin Club hit <strong>$107M in 2024 sales</strong> and raised <strong>$32M</strong> largely on the back of TikTok virality — growing 150% YoY. ICOTTON, backed by Winner Medical's <strong>33-year cotton manufacturing legacy</strong> and 12.9 billion units sold globally in 2024, has <strong>zero structured TikTok presence</strong>. This is the single largest uncaptured opportunity in Pattern's E2W pipeline.</span>
+  </div>
+
+  <div class="grid">
+    <div class="card"><div class="card-ico">🏭</div><h3>Parent Company</h3><div class="val" style="font-size:1rem">Winner Medical</div><p class="desc">Listed on Shenzhen Stock Exchange (300888.SZ). Market cap ~¥18.25B. Founded 1991. Pioneer of 100% cotton spunlace nonwoven fabric. Two brands: Winner Medical + PurCotton (全棉时代).</p></div>
+    <div class="card"><div class="card-ico">🧻</div><h3>Hero Product</h3><div class="val" style="font-size:1rem">Disposable Face Towels</div><p class="desc">100% pure cotton, biodegradable, single-use face towels. 2-in-1 combo (50 face towels + 150 cotton pads). Also: cotton buds, cotton pads, makeup remover wipes.</p></div>
+    <div class="card"><div class="card-ico">💰</div><h3>Price Range</h3><div class="val">$8–$18</div><p class="desc">2-in-1 bundle at ~$12–15 on Amazon. Positioned at value-mid tier. Clean Skin Club charges $18 for 50-count face towels only. ICOTTON delivers more for less.</p></div>
+    <div class="card"><div class="card-ico">⭐</div><h3>Amazon Rating</h3><div class="val">4.3 / 5</div><p class="desc">ASIN B0BT7LY93S — 26+ global ratings (early stage). BSR #611,292 in Beauty & Personal Care; #1,941 in Facial Cleansing Cloths. Present on both Amazon.com and Walmart.com.</p></div>
+    <div class="card pink-card"><div class="card-ico pink">🎵</div><h3>TikTok Shop</h3><div class="val pink">ZERO</div><p class="desc">No ICOTTON TikTok Shop presence detected. No branded TikTok account. No creator partnerships. Competitor Ditoi and Clean Skin Club dominate the exact same product on TikTok.</p></div>
+    <div class="card pink-card"><div class="card-ico pink">🌐</div><h3>Category Virality</h3><div class="val pink">Explosive</div><p class="desc">#facetowel, #disposablefacetowel, #disposabletowel — billions of combined TikTok views. "Is your towel causing your acne?" narrative drives repeat viral moments. Category is evergreen-viral.</p></div>
+  </div>
+
+  <div class="blk">
+    <h3>The Core Pattern Thesis</h3>
+    <p>ICOTTON is the most under-leveraged TikTok opportunity in the disposable face towel category. Winner Medical sold <strong>12.9 billion</strong> cotton face towels globally in 2024 — it is the world's largest producer by volume. ICOTTON, their US consumer e-commerce sub-brand, is sitting on 33 years of manufacturing credibility, the lowest cost base in the category, and a product that is textbook TikTok content. The "bacteria in your towel is causing your acne" narrative has driven competitors to $100M+ revenue. ICOTTON has not entered the conversation. Pattern's TikTok Shop execution capability — creator recruitment, affiliate program management, live commerce — is precisely the infrastructure ICOTTON needs but cannot build in-house.</p>
+    <div class="tags">
+      <span class="tag tg">World's Largest Cotton Face Towel Producer</span>
+      <span class="tag tg">Listed Parent Co. (SZSE:300888)</span>
+      <span class="tag tg">33-Year Manufacturing Legacy</span>
+      <span class="tag tp">Zero TikTok Shop Presence</span>
+      <span class="tag tp">No Creator Program</span>
+      <span class="tag ta">Low Amazon Review Volume</span>
+      <span class="tag tg">Lowest Cost Base in Category</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ BRAND ══════════════════════════════ -->
+<section class="sec" id="s-brand">
+  <div class="sec-hdr"><div class="sec-tag">02 · Brand Profile</div><h2>Brand Deep-Dive</h2></div>
+
+  <div class="two">
+    <div class="blk">
+      <h3>Winner Medical — Parent Context</h3>
+      <p>Winner Medical Co., Ltd. (300888.SZ) is a Shenzhen-based listed company founded in 1991. It pioneered PurCotton technology in 2005 — 100% cotton spunlace nonwoven fabric, patented in China, US, EU, India and 30+ countries. The company operates two major brands: <strong>Winner Medical</strong> (B2B medical disposables) and <strong>PurCotton / 全棉时代</strong> (B2C personal care). ICOTTON is their dedicated international consumer e-commerce brand on Amazon and Walmart.</p>
+      <p style="margin-top:.75rem">As of Q3 2024, PurCotton's membership base exceeded 58 million. Cotton soft towel and sanitary napkin categories saw 30%+ sales growth in Oct–Nov 2024. The company is listed, audited, and financially transparent — a significant trust signal for Pattern partnerships.</p>
+    </div>
+    <div class="blk">
+      <h3>ICOTTON Brand Identity</h3>
+      <p>ICOTTON is Winner Medical's e-commerce consumer brand for international markets, selling via Amazon, Walmart, and their DTC store (winnermedicalstore.com). The brand philosophy centres on "clean and healthy skin through pure cotton." Key product claims: 100% pure cotton, free from chemicals, odorless, non-irritating, biodegradable, and multi-use (wet or dry).</p>
+      <div class="tags" style="margin-top:.75rem">
+        <span class="tag tb">100% Pure Cotton (No Synthetics)</span>
+        <span class="tag tb">Biodegradable / Eco-Friendly</span>
+        <span class="tag tb">Sensitive Skin Safe</span>
+        <span class="tag tb">2-in-1 (Face Towel + Cotton Pads)</span>
+        <span class="tag tb">Wet & Dry Dual Use</span>
+        <span class="tag tb">Medical Manufacturing Standards</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <h3>Why "100% Cotton" is a Critical Differentiator vs. Competitors</h3>
+    <p>This is ICOTTON's single most important TikTok-ready claim. The dominant competitor (Clean Skin Club) uses <em>viscose fiber</em> — a synthetic bio-based material, not cotton. ICOTTON's product is genuine 100% cotton, manufactured under medical-grade clean-room standards. In a TikTok category where ingredient-conscious Gen Z and millennial consumers scrutinise material claims, "real cotton vs. synthetic fiber" is a powerful and defensible talking point. No other brand in the TikTok-active disposable face towel space can claim both 100% cotton <em>and</em> medical manufacturing heritage <em>and</em> USDA Biobased certification.</p>
+    <div class="tags"><span class="tag tg">100% Cotton (vs. Clean Skin Club viscose)</span><span class="tag tg">Medical-Grade Manufacturing Environment</span><span class="tag tg">USDA Biobased / Biodegradable</span><span class="tag tp">These claims are currently invisible on TikTok</span></div>
+  </div>
+
+  <div class="blk">
+    <h3>Channel Audit</h3>
+    <div class="tw" style="margin-top:1rem">
+      <table>
+        <thead><tr><th>Channel</th><th>Status</th><th>Strength</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Amazon US (ICOTTON store)</td><td><span class="tag tb">Active</span></td><td>★★★☆☆</td><td>BSR #1,941 in Facial Cleansing Cloths. Low review volume. No A+ Content detected on hero ASIN.</td></tr>
+          <tr><td>Walmart.com</td><td><span class="tag tg">Active</span></td><td>★★★☆☆</td><td>Listed and selling. Positive customer reviews. Good value perception vs. Amazon-only competitors.</td></tr>
+          <tr><td>WinnerMedicalStore.com (DTC)</td><td><span class="tag ta">Weak</span></td><td>★★☆☆☆</td><td>Functional DTC store. Not optimised for conversion. No subscription model despite high repurchase product.</td></tr>
+          <tr><td>TikTok Shop</td><td><span class="tag tr">ABSENT</span></td><td>☆☆☆☆☆</td><td>Zero TikTok Shop presence. Massive gap vs. Ditoi, Clean Skin Club, Ourmed Life — all active.</td></tr>
+          <tr><td>TikTok Organic / Brand Account</td><td><span class="tag tr">ABSENT</span></td><td>☆☆☆☆☆</td><td>No ICOTTON brand TikTok account found. Winner Medical US has minimal social presence.</td></tr>
+          <tr><td>Creator / Affiliate Program</td><td><span class="tag tr">ABSENT</span></td><td>☆☆☆☆☆</td><td>No TikTok affiliate program, no creator seeding, no influencer partnerships detected.</td></tr>
+          <tr><td>Amazon UK / EU</td><td><span class="tag tb">Partial</span></td><td>★★★☆☆</td><td>Listed on Amazon.co.uk and Amazon.sa. No structured international expansion strategy.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ MARKET ══════════════════════════════ -->
+<section class="sec" id="s-market">
+  <div class="sec-hdr"><div class="sec-tag">03 · Market</div><h2>Market Intelligence</h2></div>
+
+  <div class="grid">
+    <div class="card"><div class="card-ico">📊</div><h3>Disposable Face Towel Market</h3><div class="val">$406M</div><p class="desc">Global disposable facial towel market at $406M in 2024, projected to reach $867M by 2031 — 11%+ CAGR. Clean Skin Club alone on track for $107M in 2024 (US market).</p></div>
+    <div class="card"><div class="card-ico">🏭</div><h3>Winner Medical 2024 Volume</h3><div class="val">12.9B</div><p class="desc">Winner Medical sold 12.9 billion cotton face towel pieces globally in 2024. Cements their position as the category's global manufacturing leader and supply chain anchor.</p></div>
+    <div class="card"><div class="card-ico">🧴</div><h3>Sensitive Skin Prevalence</h3><div class="val">71%</div><p class="desc">71% of people experience sensitive skin to some extent (Winner Medical study). Drives the "clean towel" narrative — regular towels harbour millions of microbes, worsening acne and redness.</p></div>
+    <div class="card"><div class="card-ico">📈</div><h3>Cotton Towel CAGR</h3><div class="val">6.54%</div><p class="desc">Cotton towel market projected at $8.3B by 2034 at 6.54% CAGR. Consumer-grade cotton disposable growing faster than the broader category due to skincare premiumisation trend.</p></div>
+    <div class="card pink-card"><div class="card-ico pink">🎵</div><h3>TikTok Beauty GMV (2024)</h3><div class="val pink">$2.49B</div><p class="desc">Beauty & Personal Care = #1 TikTok Shop category. $2.49B in H1 2025 GMV. ~80% of US TikTok Shop sales come from health and beauty. Face towels are a top sub-category driver.</p></div>
+    <div class="card pink-card"><div class="card-ico pink">📱</div><h3>TikTok Shop US GMV 2025</h3><div class="val pink">$15.8B</div><p class="desc">US TikTok Shop GMV grew 108% YoY to $15.82B in 2025. Projected $23.4B in 2026. Clean Skin Club grew 200% YoY on TikTok Shop. Category is in hyper-growth.</p></div>
+  </div>
+
+  <div class="blk">
+    <h3>The "Dirty Towel" Narrative — Why This Category is Permanently Viral</h3>
+    <div class="bchart" style="margin-top:.75rem">
+      <div class="brow"><div class="brow-lbl">Acne / skin concern</div><div class="brow-fill pink" style="width:93%">Very High Engagement</div></div>
+      <div class="brow"><div class="brow-lbl">Before/after content</div><div class="brow-fill pink" style="width:88%">High Shareable</div></div>
+      <div class="brow"><div class="brow-lbl">Derm endorsement</div><div class="brow-fill" style="width:85%">High Trust Signal</div></div>
+      <div class="brow"><div class="brow-lbl">Repurchase frequency</div><div class="brow-fill" style="width:82%">Monthly / Habit</div></div>
+      <div class="brow"><div class="brow-lbl">Price impulse buy</div><div class="brow-fill pink" style="width:91%">Under $15 = impulse</div></div>
+      <div class="brow"><div class="brow-lbl">Eco/clean beauty trend</div><div class="brow-fill" style="width:80%">Rising</div></div>
+      <div class="brow"><div class="brow-lbl">GRWM content fit</div><div class="brow-fill purple" style="width:90%">Perfect</div></div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="blk">
+      <h3>🟢 Market Tailwinds</h3>
+      <ul style="list-style:none;padding:0">
+        <li style="padding:.32rem 0;font-size:.81rem;color:var(--t2)">✅ "Skincare hygiene" category growing faster than core skincare</li>
+        <li style="padding:.32rem 0;font-size:.81rem;color:var(--t2)">✅ Gen Z acne-consciousness drives repeat purchase behaviour</li>
+        <li style="padding:.32rem 0;font-size:.81rem;color:var(--t2)">✅ Dermatologist TikTok content legitimises the category</li>
+        <li style="padding:.32rem 0;font-size:.81rem;color:var(--t2)">✅ Clean Skin Club's $107M proves the US market is massive and real</li>
+        <li style="padding:.32rem 0;font-size:.81rem;color:var(--t2)">✅ TikTok Shop beauty GMV doubling annually — first-mover advantage window</li>
+        <li style="padding:.32rem 0;font-size:.81rem;color:var(--t2)">✅ 45.5% of US TikTok users made a purchase in 2025 (up from 41.6% in 2024)</li>
+      </ul>
+    </div>
+    <div class="blk">
+      <h3>🔴 Market Headwinds</h3>
+      <ul style="list-style:none;padding:0">
+        <li style="padding:.32rem 0;font-size:.81rem;color:var(--t2)">⚠️ Clean Skin Club is the dominant brand narrative — has creator moat</li>
+        <li style="padding:.32rem 0;font-size:.81rem;color:var(--t2)">⚠️ Dermatologists pushing back on disposable towel "necessity" claims</li>
+        <li style="padding:.32rem 0;font-size:.81rem;color:var(--t2)">⚠️ Category proliferating — Ourmed Life, Ditoi, GothicBride all competing</li>
+        <li style="padding:.32rem 0;font-size:.81rem;color:var(--t2)">⚠️ Sustainability concerns (waste) = increasing counter-narrative on social</li>
+        <li style="padding:.32rem 0;font-size:.81rem;color:var(--t2)">⚠️ TikTok US regulatory risk (uncertainty around platform continuity)</li>
+        <li style="padding:.32rem 0;font-size:.81rem;color:var(--t2)">⚠️ Tariff pressure on China-origin goods affecting landed cost</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ AMAZON ══════════════════════════════ -->
+<section class="sec" id="s-amazon">
+  <div class="sec-hdr"><div class="sec-tag">04 · Amazon</div><h2>Amazon Performance Analysis</h2></div>
+
+  <div class="callout c-warn"><span class="callout-ico">⚠️</span><span>ICOTTON's Amazon presence is early-stage and underpowered relative to the parent company's manufacturing scale. Hero ASIN B0BT7LY93S has only 26 global ratings — compared to Clean Skin Club's 19,800+ reviews. The infrastructure and content gaps are the entire Pattern value proposition.</span></div>
+
+  <div class="grid">
+    <div class="card"><div class="card-ico">📦</div><h3>Hero ASIN</h3><div class="val" style="font-size:1.1rem">B0BT7LY93S</div><p class="desc">2-in-1 Disposable Face Towel (50pc) + Cotton Pads (150pc). Listed May 2023. Available on Amazon US, Amazon UK, Amazon SA. Manufacturer listed as "Winner" confirming parent company link.</p></div>
+    <div class="card"><div class="card-ico">⭐</div><h3>Reviews</h3><div class="val">26</div><p class="desc">Only 26 global ratings at 4.3/5. Clean Skin Club has 19,800+. This isn't a product quality problem — it's a total absence of marketing investment and TikTok-driven traffic.</p></div>
+    <div class="card"><div class="card-ico">📊</div><h3>BSR Position</h3><div class="val" style="font-size:1.4rem">#1,941</div><p class="desc">Ranked #1,941 in Facial Cleansing Cloths & Towelettes. Clean Skin Club holds #1. Significant headroom — but ranking is organic-only with no advertising support visible.</p></div>
+    <div class="card"><div class="card-ico">📝</div><h3>Content Grade</h3><div class="val">D+</div><p class="desc">Basic listing copy. No A+ Content on hero ASIN. No Brand Store detected. No lifestyle imagery, no video content. Parent co. medical credibility (33 years, clean-room manufacturing) is entirely absent from listings.</p></div>
+  </div>
+
+  <div class="two">
+    <div class="blk">
+      <h3>Listing Quality Gaps</h3>
+      <ul style="list-style:none;padding:0">
+        <li style="padding:.35rem 0;font-size:.81rem;color:var(--t2)">❌ No A+ Content / EBC on any ASIN</li>
+        <li style="padding:.35rem 0;font-size:.81rem;color:var(--t2)">❌ No Amazon Brand Store</li>
+        <li style="padding:.35rem 0;font-size:.81rem;color:var(--t2)">❌ "100% cotton vs. synthetic" claim not in title or hero bullets</li>
+        <li style="padding:.35rem 0;font-size:.81rem;color:var(--t2)">❌ 33-year medical manufacturing heritage completely absent</li>
+        <li style="padding:.35rem 0;font-size:.81rem;color:var(--t2)">❌ No before/after imagery or dermatologist endorsement content</li>
+        <li style="padding:.35rem 0;font-size:.81rem;color:var(--t2)">❌ No product demo video on listing</li>
+        <li style="padding:.35rem 0;font-size:.81rem;color:var(--t2)">❌ No Sponsored Products / Sponsored Brand campaigns visible</li>
+        <li style="padding:.35rem 0;font-size:.81rem;color:var(--t2)">❌ Review velocity extremely low — no structured review program</li>
+      </ul>
+    </div>
+    <div class="blk">
+      <h3>Pattern Amazon Quick Wins</h3>
+      <ul style="list-style:none;padding:0">
+        <li style="padding:.35rem 0;font-size:.81rem;color:var(--t2)">✅ Rebuild listing: "100% REAL Cotton — Not Synthetic Fiber" hero claim</li>
+        <li style="padding:.35rem 0;font-size:.81rem;color:var(--t2)">✅ A+ Content: cotton vs. synthetic comparison module</li>
+        <li style="padding:.35rem 0;font-size:.81rem;color:var(--t2)">✅ Brand Store: "33 Years of Medical Cotton — Now for Your Skincare"</li>
+        <li style="padding:.35rem 0;font-size:.81rem;color:var(--t2)">✅ Product video: ASMR "open the box, feel the cotton" format</li>
+        <li style="padding:.35rem 0;font-size:.81rem;color:var(--t2)">✅ Sponsored Products targeting "clean skin club" and "face towel" keywords</li>
+        <li style="padding:.35rem 0;font-size:.81rem;color:var(--t2)">✅ Vine program to accelerate review velocity from 26 to 200+ in 60 days</li>
+        <li style="padding:.35rem 0;font-size:.81rem;color:var(--t2)">✅ Bundle ASIN: face towel + headband + toner = higher AOV skincare kit</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ TIKTOK ══════════════════════════════ -->
+<section class="sec" id="s-tiktok">
+  <div class="sec-hdr"><div class="sec-tag pink">05 · TikTok Opportunity</div><h2>TikTok — The Big Bet 🎵</h2></div>
+
+  <div class="tt-hero">
+    <h3>🔥 Why This Is ICOTTON's #1 Priority</h3>
+    <p>The disposable face towel category was <em>created by TikTok</em>. Clean Skin Club went from $0 to $107M in ~5 years, 80% driven by a single TikTok narrative: <strong>"Your towel is covered in bacteria — it's causing your acne."</strong> This narrative is evergreen, repeatable, and drives both first-time purchase and repeat buy. ICOTTON has a structurally superior product (real cotton vs. synthetic, medical-grade manufacturing, lower price) and has not said a single word about it on TikTok. Pattern's TikTok Shop infrastructure is the missing piece.</p>
+  </div>
+
+  <div class="tt-stat-grid">
+    <div class="tt-stat"><div class="tt-stat-val">$66B</div><div class="tt-stat-lbl">TikTok Shop Global GMV 2025</div></div>
+    <div class="tt-stat"><div class="tt-stat-val">$2.49B</div><div class="tt-stat-lbl">Beauty Category H1 2025 GMV</div></div>
+    <div class="tt-stat"><div class="tt-stat-val">200%</div><div class="tt-stat-lbl">Clean Skin Club YoY TikTok Growth</div></div>
+    <div class="tt-stat"><div class="tt-stat-val">0</div><div class="tt-stat-lbl">ICOTTON TikTok Shop Listings</div></div>
+  </div>
+
+  <div class="blk-pink">
+    <h3>The Core TikTok Narrative — Already Proven, Ready to Clone</h3>
+    <p>The winning content angle is well-established in the market. Pattern doesn't need to invent it — it needs to deploy it for ICOTTON with a superior product story:</p>
+    <div style="margin-top:1rem;display:grid;grid-template-columns:1fr 1fr;gap:.75rem">
+      <div style="background:rgba(255,45,85,.06);border:1px solid rgba(255,45,85,.15);border-radius:8px;padding:1rem">
+        <div style="font-size:.75rem;font-weight:700;color:var(--pink);margin-bottom:.4rem">HOOK THAT WORKS</div>
+        <p style="font-size:.82rem;color:var(--t2);line-height:1.6">"Your face towel has millions of bacteria on it within 48 hours. I switched to disposable cotton towels and my acne cleared in 4 weeks. Here's why cotton &gt; synthetic..."</p>
+      </div>
+      <div style="background:rgba(255,45,85,.06);border:1px solid rgba(255,45,85,.15);border-radius:8px;padding:1rem">
+        <div style="font-size:.75rem;font-weight:700;color:var(--pink);margin-bottom:.4rem">ICOTTON'S UPGRADE</div>
+        <p style="font-size:.82rem;color:var(--t2);line-height:1.6">"I found the REAL cotton version — made in the same factory as medical supplies. Not synthetic viscose like [competitor]. And it's literally half the price. This is the one."</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <h3>Content Type Strategy — What Converts for This Category</h3>
+    <div class="content-type">
+      <div class="ct">
+        <div class="ct-icon">🧪</div>
+        <div class="ct-name">The Science Hook</div>
+        <div class="ct-desc">"Your towel has 17,000+ bacteria per sq inch after 2 days." Credibility-first. Drives first-time buyers. Works well with dermatologist collab.</div>
+        <div class="ct-roi">Conversion: ⭐⭐⭐⭐⭐</div>
+      </div>
+      <div class="ct">
+        <div class="ct-icon">✨</div>
+        <div class="ct-name">GRWM / Routine</div>
+        <div class="ct-desc">Morning/night skincare routine. ICOTTON towel as natural step. Satisfying textures and sounds. Perfect for beauty creators 100K–500K followers.</div>
+        <div class="ct-roi">Volume: ⭐⭐⭐⭐⭐</div>
+      </div>
+      <div class="ct">
+        <div class="ct-icon">🔬</div>
+        <div class="ct-name">Cotton vs. Synthetic</div>
+        <div class="ct-desc">"Clean Skin Club uses viscose, not real cotton. I found the medical-grade 100% cotton version." Comparison content drives massive engagement.</div>
+        <div class="ct-roi">Virality: ⭐⭐⭐⭐⭐</div>
+      </div>
+      <div class="ct">
+        <div class="ct-icon">💰</div>
+        <div class="ct-name">Dupe / Value</div>
+        <div class="ct-desc">"The $12 dupe of the $18 Clean Skin Club towels — but it's actually REAL cotton." Dupe content drives massive reach and purchase intent.</div>
+        <div class="ct-roi">Reach: ⭐⭐⭐⭐⭐</div>
+      </div>
+      <div class="ct">
+        <div class="ct-icon">📦</div>
+        <div class="ct-name">Unboxing / ASMR</div>
+        <div class="ct-desc">Soft cotton texture, satisfying peel-open packaging, before/after skin texture. High retain time. Works for micro-influencers with 10K–100K.</div>
+        <div class="ct-roi">Engagement: ⭐⭐⭐⭐</div>
+      </div>
+      <div class="ct">
+        <div class="ct-icon">📸</div>
+        <div class="ct-name">Before/After Skin</div>
+        <div class="ct-desc">"Used these for 30 days instead of my regular towel — look at my skin." 4-week skin transformation content. Evergreen, high trust, drives repeat purchase.</div>
+        <div class="ct-roi">Trust: ⭐⭐⭐⭐⭐</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <h3>Creator Tier Strategy</h3>
+    <div class="creator-tier">
+      <div class="creator-tier-hdr">
+        <span class="creator-tier-name">Nano Creators (1K–10K followers)</span>
+        <span class="creator-tier-range">Target: 200+ creators</span>
+      </div>
+      <div class="creator-bar"><div class="creator-bar-fill" style="width:30%"></div></div>
+      <div class="creator-desc">Highest engagement rates (8–15%). Seed with free product + 15–20% affiliate commission. Focus on acne/sensitive skin communities. GRWM and routine content. Low CAC, high authenticity. Pattern recruits and manages at scale.</div>
+    </div>
+    <div class="creator-tier">
+      <div class="creator-tier-hdr">
+        <span class="creator-tier-name">Micro Creators (10K–100K followers)</span>
+        <span class="creator-tier-range">Target: 30–50 creators</span>
+      </div>
+      <div class="creator-bar"><div class="creator-bar-fill" style="width:55%"></div></div>
+      <div class="creator-desc">Best cost-per-view ratio. $200–500 per paid post + 15% affiliate. Skincare, dermatology, beauty routines. "Cotton vs. synthetic" comparison content works extremely well. Focus on creators who've previously reviewed face towel competitors.</div>
+    </div>
+    <div class="creator-tier">
+      <div class="creator-tier-hdr">
+        <span class="creator-tier-name">Mid-Tier Creators (100K–500K)</span>
+        <span class="creator-tier-range">Target: 5–10 creators</span>
+      </div>
+      <div class="creator-bar"><div class="creator-bar-fill" style="width:75%"></div></div>
+      <div class="creator-desc">Campaign anchor creators. $1K–3K per post + affiliate. Dermatologist-adjacent or esthetician creators preferred. Science-hook content. These drive the "social proof" halo that makes nano/micro content perform better.</div>
+    </div>
+    <div class="creator-tier">
+      <div class="creator-tier-hdr">
+        <span class="creator-tier-name">Macro / Hero Creator (500K+)</span>
+        <span class="creator-tier-range">Target: 1–2 creators</span>
+      </div>
+      <div class="creator-bar"><div class="creator-bar-fill" style="width:90%"></div></div>
+      <div class="creator-desc">One breakthrough moment. Licensed dermatologist or major skincare creator. $5K–15K for a hero video. The goal is one viral moment that seeds the affiliate flywheel — once a hero video lands, nano/micro content begins performing at 3–5× baseline.</div>
+    </div>
+  </div>
+
+  <div class="blk-pink">
+    <h3>TikTok Shop Launch Playbook — 90-Day Sprint</h3>
+    <div class="tline" style="margin-top:1rem">
+      <div class="tl-item"><div class="tl-dot pink"></div><div class="tl-date pink">Days 1–14</div><div class="tl-title">TikTok Shop Account Setup + Product Listings</div><div class="tl-desc">Register ICOTTON seller account. Create TikTok Shop listings for hero 2-in-1 ASIN and cotton pads standalone. Enable TikTok Affiliate Program. Set 15–20% creator commission rate (above market average to attract top affiliates fast). Enroll in TikTok's Fulfilled by TikTok (FBT) if eligible for Prime-equivalent badge.</div></div>
+      <div class="tl-item"><div class="tl-dot pink"></div><div class="tl-date pink">Days 14–30</div><div class="tl-title">Nano/Micro Creator Seeding (Wave 1)</div><div class="tl-desc">Ship free product to 50 nano creators in acne/skincare/sensitive skin communities. Brief on "real cotton vs. synthetic" angle. Goal: 50 pieces of authentic UGC in 30 days. Enable GMV Max automation to amplify any organic content that gains traction — Pattern activates this day 1 for 20% GMV uplift per TikTok's own data.</div></div>
+      <div class="tl-item"><div class="tl-dot pink"></div><div class="tl-date pink">Days 30–60</div><div class="tl-title">Paid Creator + Affiliate Expansion</div><div class="tl-desc">Identify top-performing content from Wave 1. Pay to boost or whitelabel the best-performing nano/micro content. Recruit 5–10 mid-tier creators for paid posts. Launch Spark Ads on top-performing organic content. Add "dupe" angle content targeting Clean Skin Club searchers.</div></div>
+      <div class="tl-item"><div class="tl-dot pink"></div><div class="tl-date pink">Days 60–90</div><div class="tl-title">Hero Creator + Live Commerce</div><div class="tl-desc">Activate hero dermatologist or esthetician creator for science-hook hero video. Begin TikTok LIVE sessions 3× per week (Pattern's live commerce capability). Live sessions during peak hours (8–10pm EST) with limited-time offers. Target first $100K TikTok Shop GMV milestone by Day 90.</div></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <h3>TikTok Financial Projection — Year 1</h3>
+    <div class="tw" style="margin-top:1rem">
+      <table>
+        <thead><tr><th>Period</th><th>Monthly TikTok GMV Target</th><th>Cumulative</th><th>Key Driver</th></tr></thead>
+        <tbody>
+          <tr><td>Month 1–2</td><td>$0–$10K</td><td>$10K</td><td>Account setup, creator seeding, first UGC</td></tr>
+          <tr><td>Month 3</td><td>$30–$60K</td><td>$70K</td><td>Creator program traction, GMV Max live</td></tr>
+          <tr><td>Month 4–5</td><td>$80–$150K/mo</td><td>$370K</td><td>Hero video viral moment, affiliate flywheel</td></tr>
+          <tr><td>Month 6–9</td><td>$150–$300K/mo</td><td>$1.2M</td><td>Scale creator program, live commerce, repurchase</td></tr>
+          <tr><td>Month 10–12</td><td>$300–$500K/mo</td><td>$2.5M+</td><td>Full affiliate army, repeat buyer LTV, Amazon halo</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout c-pink" style="margin-top:1rem">
+      <span class="callout-ico">💡</span>
+      <span><strong>Conservative Year 1 TikTok Shop target: $1.5M–$2.5M GMV.</strong> Clean Skin Club benchmark at equivalent stage (6–12 months of structured TikTok investment) was $20–40M. ICOTTON has a lower price point but a stronger product story. $1.5M is achievable with 6 months of focused Pattern execution.</span>
+    </div>
+  </div>
+
+  <div class="blk">
+    <h3>Hashtag & SEO Targeting Map</h3>
+    <div class="tw" style="margin-top:.75rem">
+      <table>
+        <thead><tr><th>Hashtag / Search Term</th><th>Est. TikTok Views</th><th>Strategy</th></tr></thead>
+        <tbody>
+          <tr><td><code>#facetowel</code></td><td>Billions</td><td>Primary hashtag — always include. Evergreen category traffic.</td></tr>
+          <tr><td><code>#disposablefacetowel</code></td><td>Hundreds of millions</td><td>High purchase intent. Use in product demo and GRWM content.</td></tr>
+          <tr><td><code>#cleanskinclub</code></td><td>Tens of millions</td><td>Competitor brand tag — "dupe" content targeting this tag performs extremely well.</td></tr>
+          <tr><td><code>#acneproneskim</code></td><td>Billions</td><td>Audience targeting. "Is your towel causing your acne?" hook.</td></tr>
+          <tr><td><code>#skincareroutine</code></td><td>Hundreds of billions</td><td>Volume play. Lower conversion but massive reach for brand awareness.</td></tr>
+          <tr><td><code>#tiktokmademebuyit</code></td><td>Hundreds of billions</td><td>Purchase decision tag. Include in any product review or unboxing content.</td></tr>
+          <tr><td><code>#100percentcotton</code></td><td>Growing</td><td>Differentiation play — claim real cotton while competitors use viscose.</td></tr>
+          <tr><td><code>#sensitiveskin</code></td><td>Billions</td><td>Core audience targeting. ICOTTON's medical-grade purity is the hook.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ COMPETITORS ══════════════════════════════ -->
+<section class="sec" id="s-competitors">
+  <div class="sec-hdr"><div class="sec-tag">06 · Competitive Landscape</div><h2>Competitor Analysis</h2></div>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Brand</th><th>Type</th><th>Price</th><th>Material</th><th>TikTok</th><th>Amazon BSR</th><th>vs. ICOTTON</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Clean Skin Club</strong></td><td><span class="cb cb-ldr">Category Leader</span></td><td>$18/50ct</td><td>Viscose (bio-based, NOT cotton)</td><td>✅ Dominant — built the category</td><td>#1 Facial Cleansing</td><td>$107M revenue. ICOTTON's product is 100% real cotton, lower price. Content gap only.</td></tr>
+        <tr><td><strong>Ditoi</strong></td><td><span class="cb cb-peer">TikTok-Native</span></td><td>$12–16</td><td>Viscose fiber</td><td>✅ Built on TikTok Shop</td><td>Top 50</td><td>Viscose-only, no medical heritage. ICOTTON's cotton + medical angle wins on content.</td></tr>
+        <tr><td><strong>Ourmed Life</strong></td><td><span class="cb cb-peer">Rising</span></td><td>$14/300ct</td><td>Viscose</td><td>✅ Growing creator base</td><td>Top 100</td><td>Value play. ICOTTON's 2-in-1 bundle and cotton purity story differentiates.</td></tr>
+        <tr><td><strong>GothicBride</strong></td><td><span class="cb cb-peer">Direct Peer</span></td><td>$10–15</td><td>100% Cotton</td><td>⚠️ Some presence</td><td>Top 200</td><td>Closest direct material peer. ICOTTON's medical manufacturing is key differentiator.</td></tr>
+        <tr><td><strong>ITO (Japan)</strong></td><td><span class="cb cb-ldr">Premium</span></td><td>$15–25</td><td>Cotton non-woven</td><td>⚠️ Minimal</td><td>Top 50 in category</td><td>OEKO-TEX certified, Monde Selection Award. ICOTTON needs certifications to compete at parity.</td></tr>
+        <tr><td><strong>Unifree</strong></td><td><span class="cb cb-peer">TikTok Shop</span></td><td>$11–15</td><td>Eco fiber</td><td>✅ Active creator program</td><td>Mid-range</td><td>Already on TikTok Shop with creator program. ICOTTON cotton story is stronger — just absent.</td></tr>
+        <tr><td><strong>Winner Medical (parent)</strong></td><td><span class="cb cb-us">Parent</span></td><td>$12–18</td><td>100% Cotton</td><td>⚠️ Listed product page only</td><td>Mid-range</td><td>Winner brand listed separately — no cannibalism risk; ICOTTON is the consumer sub-brand.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="blk">
+    <h3>Competitive Gap Summary</h3>
+    <p>The most important insight from the competitive landscape: <strong>every dominant TikTok player in this category uses viscose or synthetic bio-based fiber — not real cotton.</strong> Clean Skin Club (market leader, $107M revenue) uses DuPont TENCEL viscose. Ditoi uses viscose. Ourmed Life uses viscose. The "I found the real cotton one" narrative is sitting completely unclaimed on TikTok, and ICOTTON is the only brand that can own it with genuine manufacturing credibility behind it.</p>
+    <div class="tags">
+      <span class="tag tg">100% Cotton narrative unclaimed on TikTok</span>
+      <span class="tag tg">Medical manufacturing = trust no competitor has</span>
+      <span class="tag tp">Clean Skin Club has massive creator moat to overcome</span>
+      <span class="tag ta">Category growing fast — window closing for first-mover on cotton angle</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ SWOT ══════════════════════════════ -->
+<section class="sec" id="s-swot">
+  <div class="sec-hdr"><div class="sec-tag">07 · SWOT</div><h2>SWOT Analysis</h2></div>
+
+  <div class="swot">
+    <div class="sw2 sw2-s"><div class="sw2-lbl">💪 Strengths</div><ul>
+      <li>Parent co. Winner Medical is world's #1 cotton face towel producer (12.9B units in 2024)</li>
+      <li>33-year medical manufacturing legacy — highest trust in category</li>
+      <li>Listed public company (SZSE:300888) — auditable, financially sound</li>
+      <li>Genuine 100% cotton (competitors use synthetic viscose)</li>
+      <li>Medical clean-room manufacturing environment</li>
+      <li>USDA Biobased / biodegradable certification</li>
+      <li>2-in-1 product design (more value vs. competitors at same price)</li>
+      <li>Lower cost structure = highest margin headroom for creator commissions</li>
+      <li>Already listed on Amazon US, Amazon UK, Walmart.com</li>
+      <li>58M+ PurCotton membership base in China = brand equity proof</li>
+    </ul></div>
+    <div class="sw2 sw2-w"><div class="sw2-lbl">⚠️ Weaknesses</div><ul>
+      <li>Only 26 Amazon reviews — invisible in a 19,800-review category</li>
+      <li>Zero TikTok Shop presence despite being purpose-built for the channel</li>
+      <li>No creator program, no affiliate infrastructure</li>
+      <li>No A+ Content or Amazon Brand Store</li>
+      <li>No brand narrative around cotton purity vs. synthetic competitors</li>
+      <li>No dermatologist endorsement or clinical content</li>
+      <li>Product imagery is functional, not lifestyle/skincare aspirational</li>
+      <li>No subscription model despite high repurchase product</li>
+      <li>DTC site under-optimised for conversion</li>
+      <li>Unknown US-side logistics capability for TikTok Shop fulfilment</li>
+    </ul></div>
+    <div class="sw2 sw2-o"><div class="sw2-lbl">🚀 Opportunities</div><ul>
+      <li>"100% cotton vs. viscose" — unclaimed TikTok narrative, massive engagement potential</li>
+      <li>TikTok Shop beauty GMV growing 120%+ YoY — first-mover window open</li>
+      <li>Clean Skin Club's $107M at $18/unit — ICOTTON wins on price AND real cotton</li>
+      <li>Dermatologist creator partnership on "medical-grade cotton" angle</li>
+      <li>Amazon review catch-up: Vine program can reach 200+ reviews in 60 days</li>
+      <li>Subscription model (monthly refill) → LTV 3–5× single purchase</li>
+      <li>Skincare bundle: face towel + headband + toner kit → higher AOV</li>
+      <li>TikTok Live commerce: 3× weekly streams with Pattern execution</li>
+      <li>International TikTok Shop: UK, Germany, France all launched in 2025</li>
+      <li>GMV Max automation: Pattern activates on Day 1 for 20% GMV uplift</li>
+    </ul></div>
+    <div class="sw2 sw2-t"><div class="sw2-lbl">⚡ Threats</div><ul>
+      <li>Clean Skin Club has a massive creator network — hard to displace quickly</li>
+      <li>TikTok US regulatory uncertainty (platform risk, though manageable)</li>
+      <li>Dermatologists building counter-narrative ("you don't need disposable towels")</li>
+      <li>Tariff pressure on China-origin goods squeezing landed cost</li>
+      <li>GothicBride / Unifree could pivot to cotton angle if ICOTTON delays</li>
+      <li>Sustainability backlash — single-use products face increasing scrutiny</li>
+      <li>Category commoditisation — price-only competition from mass Chinese sellers</li>
+      <li>TikTok algorithm changes affecting organic reach for affiliate content</li>
+    </ul></div>
+  </div>
+
+  <div class="blk">
+    <h3>SWOT Synthesis</h3>
+    <p>ICOTTON's strategic position is <strong>exceptional product + invisible brand.</strong> The S+O intersection that matters most: Winner Medical's cost structure and genuine 100% cotton product (Strength) + the "cotton vs. synthetic" TikTok narrative being completely unclaimed (Opportunity) = a first-mover advantage window that closes the moment a competitor with a real cotton product figures this out. The W+T intersection to resolve first: zero TikTok presence + Clean Skin Club's growing moat = the gap compounds every month Pattern delays. <strong>Time is the critical variable.</strong></p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ OPPORTUNITY ══════════════════════════════ -->
+<section class="sec" id="s-opportunity">
+  <div class="sec-hdr"><div class="sec-tag">08 · Opportunity Map</div><h2>Pattern Opportunity Map</h2></div>
+
+  <div class="callout c-pink"><span class="callout-ico">🎯</span><span>Conservative Year 1 partnership target: <strong>$2.5M–$4M incremental GMV</strong> across TikTok Shop ($1.5M–$2.5M), Amazon uplift ($600K–$1M), and Walmart optimisation ($200–$400K). Benchmark: Clean Skin Club at equivalent Pattern-execution stage.</span></div>
+
+  <div class="opp-grid">
+    <div class="opp pink-opp"><span class="pr pr-tt">🔥 TikTok #1</span><div class="opp-num">OPP-01</div><h3>TikTok Shop Launch</h3><p>Register ICOTTON TikTok Shop. Enable affiliate program at 18–20% commission (above category average). Seed 200 nano creators. Activate GMV Max from Day 1. Target $100K GMV by Day 90.</p><div class="opp-imp pink"><span>⚡ <strong>Day 1 Priority</strong></span><span>💰 <strong>$1.5M–$2.5M Year 1</strong></span></div></div>
+
+    <div class="opp pink-opp"><span class="pr pr-tt">🔥 TikTok #2</span><div class="opp-num">OPP-02</div><h3>"Real Cotton" Creator Campaign</h3><p>Commission the "100% cotton vs. viscose" comparison video with a mid-tier esthetician or dermatologist creator. This single content angle is the clearest differentiation point in the entire category and has not been claimed.</p><div class="opp-imp pink"><span>⚡ <strong>Month 1–2</strong></span><span>💰 <strong>Viral moment potential</strong></span></div></div>
+
+    <div class="opp pink-opp"><span class="pr pr-tt">🔥 TikTok #3</span><div class="opp-num">OPP-03</div><h3>TikTok Live Commerce</h3><p>Pattern operates 3× weekly TikTok Live sessions. Peak-hour skincare routine live sessions with the "medical cotton" story. Black Friday / seasonal live events targeting $500K+ single-day GMV per Pattern's live commerce benchmarks.</p><div class="opp-imp pink"><span>⚡ <strong>Month 2–3</strong></span><span>💰 <strong>High-AOV event GMV</strong></span></div></div>
+
+    <div class="opp"><span class="pr pr-hi">High Priority</span><div class="opp-num">OPP-04</div><h3>Amazon Listing Overhaul</h3><p>Rebuild all ASINs with "100% Real Cotton" hero claim, A+ Content cotton-vs-synthetic comparison module, Brand Store, Vine program for review acceleration. Target 200+ reviews and BSR top-200 in 90 days.</p><div class="opp-imp"><span>⚡ <strong>30–45 days</strong></span><span>💰 <strong>+8–15% CVR, BSR climb</strong></span></div></div>
+
+    <div class="opp"><span class="pr pr-hi">High Priority</span><div class="opp-num">OPP-05</div><h3>Amazon PPC Activation</h3><p>Launch Sponsored Products targeting "face towel", "disposable face towel", "clean skin club", "cotton face towel". Defensive + offensive strategy protecting organic rank while building BSR velocity.</p><div class="opp-imp"><span>⚡ <strong>Week 1</strong></span><span>💰 <strong>+30–50% impressions</strong></span></div></div>
+
+    <div class="opp"><span class="pr pr-hi">High Priority</span><div class="opp-num">OPP-06</div><h3>Subscription Model</h3><p>Enable Subscribe & Save on Amazon + a subscription option on the DTC site. Disposable face towels are a monthly repurchase product. 40–50% of Clean Skin Club's customers repurchase within months. LTV 3–5× single purchase.</p><div class="opp-imp"><span>⚡ <strong>Month 2–3</strong></span><span>💰 <strong>LTV 3–5× uplift</strong></span></div></div>
+
+    <div class="opp"><span class="pr pr-md">Medium Priority</span><div class="opp-num">OPP-07</div><h3>Skincare Bundle</h3><p>Create "Acne-Fighting Starter Kit" bundle: face towels + headband + cotton pads + mini toner. Higher AOV, broader gifting appeal, better Amazon BSR positioning in adjacent beauty keywords.</p><div class="opp-imp"><span>⚡ <strong>Month 3–4</strong></span><span>💰 <strong>+$8–15 AOV</strong></span></div></div>
+
+    <div class="opp"><span class="pr pr-md">Medium Priority</span><div class="opp-num">OPP-08</div><h3>Dermatologist Partnership</h3><p>Clinical study + dermatologist endorsement (following Clean Skin Club's Princeton study model). "Clinically shown to reduce acne in 4 weeks" claim unlocks paid media, PR, and premium positioning on both Amazon and TikTok.</p><div class="opp-imp"><span>⚡ <strong>Month 4–6</strong></span><span>💰 <strong>Premium tier unlock</strong></span></div></div>
+
+    <div class="opp"><span class="pr pr-md">Medium Priority</span><div class="opp-num">OPP-09</div><h3>International TikTok Shop</h3><p>TikTok Shop launched in UK, Germany, France, Italy, Spain, Ireland in 2024–2025. Winner Medical already listed on Amazon UK/EU. Parallel TikTok Shop launch in UK as second market after US proof-of-concept.</p><div class="opp-imp"><span>⚡ <strong>Month 6+</strong></span><span>💰 <strong>2× TAM</strong></span></div></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ PITCH ══════════════════════════════ -->
+<section class="sec" id="s-pitch">
+  <div class="sec-hdr"><div class="sec-tag">09 · Pitch Guide</div><h2>Pitch & Conversation Guide</h2></div>
+
+  <div class="pitch-pink">
+    <h3>🎯 Core Pitch Angle (TikTok-Led)</h3>
+    <p style="margin-top:.5rem">"Clean Skin Club built a $107M business on TikTok by saying your towel is causing your acne. Their towel is made from synthetic viscose fiber. ICOTTON's towel is 100% real cotton, made in the same factory Winner Medical uses for medical-grade products — and it's $6 cheaper. The entire narrative that built the category is sitting unclaimed, waiting for the one brand that actually has real cotton. Pattern builds that TikTok program. You have the product. We have the creator network and the live commerce infrastructure. Let's move fast — this window won't stay open."</p>
+  </div>
+
+  <div class="blk">
+    <h3>📋 Discovery Questions</h3>
+    <ul style="list-style:none;padding:0">
+      <li style="padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:.84rem;color:var(--t2)">1. Is ICOTTON currently operating a TikTok account or TikTok Shop? Who manages it?</li>
+      <li style="padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:.84rem;color:var(--t2)">2. Does the team track Clean Skin Club as a competitor? What's the view on how they built their business?</li>
+      <li style="padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:.84rem;color:var(--t2)">3. What is the current US revenue split across Amazon / Walmart / DTC? And what's the growth trend?</li>
+      <li style="padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:.84rem;color:var(--t2)">4. Is there appetite at the Winner Medical parent level to invest aggressively in US market share in 2026?</li>
+      <li style="padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:.84rem;color:var(--t2)">5. Has anyone internally worked on the "100% cotton vs. viscose" differentiation story? Is there clinical data from the manufacturing side?</li>
+      <li style="padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:.84rem;color:var(--t2)">6. What's the current US inventory / fulfilment setup? Could TikTok Shop FBT be enabled quickly?</li>
+      <li style="padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:.84rem;color:var(--t2)">7. Is there a US-based brand manager or is the whole operation run from China?</li>
+      <li style="padding:.5rem 0;font-size:.84rem;color:var(--t2)">8. Has ICOTTON considered a clinical study or dermatologist partnership? Winner Medical's medical pedigree makes this very credible.</li>
+    </ul>
+  </div>
+
+  <div class="two">
+    <div class="blk">
+      <h3>✅ TikTok Talk Tracks</h3>
+      <ul style="list-style:none;padding:0">
+        <li style="padding:.4rem 0;font-size:.8rem;color:var(--t2)"><strong style="color:var(--pink)">On Category:</strong> "The brand that built this category hit $107M selling synthetic viscose. You make real cotton at medical quality. The story writes itself — we just need to activate it on TikTok."</li>
+        <li style="padding:.4rem 0;font-size:.8rem;color:var(--t2)"><strong style="color:var(--pink)">On Speed:</strong> "GothicBride and Unifree both make 100% cotton towels. Neither has activated the 'real cotton' TikTok angle yet. You have three months before someone figures this out."</li>
+        <li style="padding:.4rem 0;font-size:.8rem;color:var(--t2)"><strong style="color:var(--pink)">On Creator Program:</strong> "We recruit, brief, pay, and manage the entire creator affiliate network. You get GMV. We get our percentage. Zero incremental headcount on your side."</li>
+        <li style="padding:.4rem 0;font-size:.8rem;color:var(--t2)"><strong style="color:var(--pink)">On Risk:</strong> "We buy inventory. We eat the risk. Your downside is limited to the cost of product we pull from your existing manufacturing run."</li>
+        <li style="padding:.4rem 0;font-size:.8rem;color:var(--t2)"><strong style="color:var(--pink)">On GMV Max:</strong> "TikTok's own data shows GMV Max automation drives 20% uplift. We activate it on Day 1. Pattern has the platform access and the playbook."</li>
+      </ul>
+    </div>
+    <div class="blk">
+      <h3>⚡ Objections</h3>
+      <ul style="list-style:none;padding:0">
+        <li style="padding:.4rem 0;font-size:.8rem;color:var(--t2)"><strong style="color:var(--amber)">OBJ:</strong> "We don't have TikTok resources in the US."<br><strong style="color:var(--t1)">RESP:</strong> "That's exactly what Pattern is. We ARE your TikTok team — creator recruitment, live commerce, content strategy, affiliate management. You don't hire anyone."</li>
+        <li style="padding:.4rem 0;font-size:.8rem;color:var(--t2)"><strong style="color:var(--amber)">OBJ:</strong> "TikTok US is risky / uncertain."<br><strong style="color:var(--t1)">RESP:</strong> "TikTok Shop generated $15.8B in US GMV in 2025 and is growing. The risk of not being on TikTok now is larger than platform risk. And we're parallel-building Amazon simultaneously."</li>
+        <li style="padding:.4rem 0;font-size:.8rem;color:var(--t2)"><strong style="color:var(--amber)">OBJ:</strong> "Clean Skin Club has too big a head start."<br><strong style="color:var(--t1)">RESP:</strong> "They built their brand on synthetic viscose. You make real cotton. That's a different conversation — and it hasn't been had yet. Category challengers don't need to outspend; they need a better story."</li>
+        <li style="padding:.4rem 0;font-size:.8rem;color:var(--t2)"><strong style="color:var(--amber)">OBJ:</strong> "Our margins are tight with tariffs."<br><strong style="color:var(--t1)">RESP:</strong> "Pattern's creator affiliate model earns you revenue on commission — no upfront ad spend required to get started. We scale spend as GMV scales."</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="blk">
+    <h3>📅 Deal Timeline</h3>
+    <div class="tline" style="margin-top:1rem">
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">Week 1–2</div><div class="tl-title">Discovery + TikTok Gap Presentation</div><div class="tl-desc">Share this intel. Show Clean Skin Club TikTok performance data. Demonstrate "100% cotton" angle gap. Confirm logistics / fulfilment capability for TikTok Shop FBT.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">Week 3–4</div><div class="tl-title">90-Day TikTok GMV Model + Proposal</div><div class="tl-desc">Build custom projection model. Present creator brief concept ("real cotton vs. viscose"). Outline inventory purchase terms and Pattern commission structure.</div></div>
+      <div class="tl-item"><div class="tl-dot pink"></div><div class="tl-date pink">Month 2</div><div class="tl-title">TikTok Shop Live + Creator Wave 1</div><div class="tl-desc">Account live. First 50 nano creators seeded. GMV Max activated. Parallel: Amazon listing rebuilds, Brand Store, A+ Content deployed.</div></div>
+      <div class="tl-item"><div class="tl-dot pink"></div><div class="tl-date pink">Month 3</div><div class="tl-title">Hero Creator Video + First $100K TikTok GMV</div><div class="tl-desc">Hero "real cotton vs. synthetic" video live. Spark Ads on best-performing organic content. First live commerce session. First QBR milestone review.</div></div>
+      <div class="tl-item"><div class="tl-dot pink"></div><div class="tl-date pink">Month 4–6</div><div class="tl-title">Affiliate Flywheel + Scale</div><div class="tl-desc">$150K–$300K monthly TikTok GMV target. Subscribe & Save live on Amazon. Dermatologist partnership initiated. UK TikTok Shop assessment begins.</div></div>
+    </div>
+  </div>
+
+  <div class="pitch-pink">
+    <h3>📞 First Outreach Message</h3>
+    <div class="mono-block">Subject: ICOTTON × Pattern — The TikTok angle no one has taken yet<br><br>Hi [Name],<br><br>I've been researching the disposable face towel category on TikTok. Clean Skin Club built $107M in revenue on this narrative: "your towel is covered in bacteria — it's causing your acne." Their product is synthetic viscose fiber.<br><br>ICOTTON's product is 100% real cotton, made in Winner Medical's medical-grade facility. That's a meaningfully better product story — and it hasn't been told on TikTok once.<br><br>Pattern has the creator network, the TikTok Shop infrastructure, and the live commerce capability to activate that story. We buy inventory and earn on the GMV we generate — no upfront fees.<br><br>Worth a 20-minute call this week?<br><br>Best,<br>[Your Name] | Pattern</div>
+  </div>
+</section>
+
+<footer>
+  <div class="fb"><div class="nlogo" style="width:22px;height:22px;font-size:.6rem">P</div>Pattern Intelligence · ICOTTON Presales Report</div>
+  <span>Generated June 2026 · 🎵 TikTok Focus Edition · Confidential · Internal BD use only</span>
+</footer>
+
+<script>
+function show(id){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  const el=document.getElementById('s-'+id);
+  if(el)el.classList.add('on');
+  document.querySelectorAll('.pill').forEach(p=>p.classList.toggle('on',p.dataset.s===id));
+  document.querySelectorAll('.nlinks a').forEach(a=>a.classList.toggle('on',a.id==='na-'+id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.pill').forEach(p=>{
+  p.addEventListener('click',()=>show(p.dataset.s));
+});
+</script>
+</body>
+</html>
